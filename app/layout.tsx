@@ -18,7 +18,7 @@ const mono = JetBrains_Mono({
 
 const title = "wisprcode — your voice is the fastest way to write code";
 const description =
-  "wisprcode turns natural speech into precise, context-aware code — in your editor, your terminal, anywhere you type. Join the private beta waitlist.";
+  "Speak naturally; wisprcode writes precise, context-aware code in your editor, terminal, anywhere. Join the waitlist.";
 
 export const metadata: Metadata = {
   title,
