@@ -13,14 +13,14 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ ok: false, error: "unauthorized" }, { status: 401 });
   }
 
-  let body: { instruction?: unknown };
+  let body: { instruction?: unknown } | null;
   try {
     body = await req.json();
   } catch {
     return NextResponse.json({ ok: false, error: "malformed" }, { status: 400 });
   }
   const instruction =
-    typeof body.instruction === "string" ? body.instruction.trim() : "";
+    typeof body?.instruction === "string" ? body.instruction.trim() : "";
   if (!instruction || instruction.length > MAX_INSTRUCTION_CHARS) {
     return NextResponse.json({ ok: false, error: "bad_instruction" }, { status: 422 });
   }
@@ -48,13 +48,19 @@ export async function POST(req: NextRequest) {
     }
 
     const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
-    const response = await client.messages.create({
-      model: CODEGEN_MODEL,
-      max_tokens: 2048,
-      thinking: { type: "disabled" },
-      system: CODEGEN_SYSTEM,
-      messages: [{ role: "user", content: instruction }],
-    });
+    let response: Anthropic.Message;
+    try {
+      response = await client.messages.create({
+        model: CODEGEN_MODEL,
+        max_tokens: 2048,
+        thinking: { type: "disabled" },
+        system: CODEGEN_SYSTEM,
+        messages: [{ role: "user", content: instruction }],
+      });
+    } catch (err) {
+      console.error("[generate] anthropic call failed:", err);
+      return NextResponse.json({ ok: false, error: "upstream_error" }, { status: 502 });
+    }
 
     const text = response.content
       .filter((b): b is Anthropic.TextBlock => b.type === "text")
