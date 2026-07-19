@@ -19,7 +19,7 @@ create table if not exists public.profiles (
 create table if not exists public.usage_counters (
   user_id uuid not null references auth.users(id) on delete cascade,
   period_start timestamptz not null,
-  tokens_used bigint not null default 0,
+  tokens_used bigint not null default 0 check (tokens_used >= 0),
   primary key (user_id, period_start)
 );
 
@@ -60,11 +60,18 @@ create or replace function public.consume_tokens(
 language sql security definer set search_path = public
 as $$
   insert into public.usage_counters (user_id, period_start, tokens_used)
-  values (p_user_id, p_period_start, p_tokens)
+  values (p_user_id, p_period_start, greatest(p_tokens, 0))
   on conflict (user_id, period_start)
-  do update set tokens_used = usage_counters.tokens_used + excluded.tokens_used
+  do update set tokens_used = usage_counters.tokens_used + greatest(excluded.tokens_used, 0)
   returning tokens_used;
 $$;
+
+-- PostgREST exposes public functions as RPC endpoints; this one is
+-- SECURITY DEFINER and must only ever be called by the server.
+revoke execute on function public.consume_tokens(uuid, timestamptz, bigint)
+  from public, anon, authenticated;
+grant execute on function public.consume_tokens(uuid, timestamptz, bigint)
+  to service_role;
 
 alter table public.profiles enable row level security;
 alter table public.usage_counters enable row level security;
@@ -82,3 +89,8 @@ drop policy if exists "read own events" on public.usage_events;
 create policy "read own events" on public.usage_events
   for select using (auth.uid() = user_id);
 -- Deliberately NO insert/update policies: only the service role writes.
+
+-- Backfill: users created before this script ran still get a profile.
+insert into public.profiles (user_id)
+select id from auth.users
+on conflict (user_id) do nothing;
