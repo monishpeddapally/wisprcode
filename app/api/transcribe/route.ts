@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getUserFromRequest } from "@/lib/auth";
-import { getProfile, recordUsage } from "@/lib/usage";
-import { periodStartFor } from "@/lib/quota";
+import { recordUsage } from "@/lib/usage";
+import { FREE_PERIOD_START } from "@/lib/plans";
 
 const GROQ_URL = "https://api.groq.com/openai/v1/audio/transcriptions";
 const STT_MODEL = "whisper-large-v3-turbo";
@@ -34,6 +34,11 @@ export async function POST(req: NextRequest) {
   }
 
   try {
+    const declaredBytes = Number(req.headers.get("content-length") ?? 0);
+    if (declaredBytes > MAX_AUDIO_BYTES) {
+      return NextResponse.json({ ok: false, error: "too_large" }, { status: 413 });
+    }
+
     const form = await req.formData();
     const file = form.get("file");
     if (!(file instanceof Blob) || file.size === 0) {
@@ -60,20 +65,28 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ ok: false, error: "stt_failed" }, { status: 502 });
     }
 
-    const data = (await res.json()) as { text?: string };
+    let data: { text?: string };
+    try {
+      data = (await res.json()) as { text?: string };
+    } catch {
+      console.error("[transcribe] Groq returned unparseable body");
+      return NextResponse.json({ ok: false, error: "stt_failed" }, { status: 502 });
+    }
     const text = (data.text ?? "").trim();
 
-    // Zero tokens: STT never consumes quota, but log the event for visibility.
-    const profile = await getProfile(user.id);
-    if (profile) {
+    // Zero tokens: STT never consumes quota. Logging is best-effort — a
+    // bookkeeping failure must never discard a successful transcription.
+    try {
       await recordUsage({
         userId: user.id,
-        periodStart: periodStartFor(profile, new Date()),
+        periodStart: FREE_PERIOD_START, // unused for zero-token events
         kind: "stt",
         model: STT_MODEL,
         inputTokens: 0,
         outputTokens: 0,
       });
+    } catch (err) {
+      console.error("[transcribe] usage log failed:", err);
     }
 
     return NextResponse.json({ ok: true, text });
