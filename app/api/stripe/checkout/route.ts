@@ -22,10 +22,11 @@ export async function POST(req: NextRequest) {
         metadata: { supabase_user_id: user.id },
       });
       customerId = customer.id;
-      await getSupabaseAdmin()
+      const { error } = await getSupabaseAdmin()
         .from("profiles")
         .update({ stripe_customer_id: customerId })
         .eq("user_id", user.id);
+      if (error) throw new Error(`failed to persist stripe_customer_id: ${error.message}`);
     }
 
     const session = await stripe.checkout.sessions.create({

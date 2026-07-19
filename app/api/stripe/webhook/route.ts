@@ -33,9 +33,15 @@ export async function POST(req: NextRequest) {
           typeof session.subscription === "string"
             ? session.subscription
             : session.subscription?.id;
-        if (!userId || !subId) break;
+        if (!userId || !subId) {
+          console.error(
+            `[webhook] checkout.session.completed missing ${!userId ? "client_reference_id" : "subscription"} — session ${session.id}`
+          );
+          break;
+        }
 
         const sub = await getStripe().subscriptions.retrieve(subId);
+        // Plain update is safe: the signup trigger guarantees a profiles row exists.
         const { error } = await admin
           .from("profiles")
           .update({
