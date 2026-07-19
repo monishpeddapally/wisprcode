@@ -27,6 +27,10 @@ describe("effectivePlan", () => {
     const stale = { ...proProfile, current_period_end: "2026-07-10T00:00:00.000Z" };
     expect(effectivePlan(stale, NOW)).toBe("free");
   });
+  it("pro exactly at period end is expired (boundary is exclusive)", () => {
+    const atEnd = new Date("2026-08-01T00:00:00.000Z");
+    expect(effectivePlan(proProfile, atEnd)).toBe("free");
+  });
 });
 
 describe("periodStartFor", () => {
@@ -63,5 +67,9 @@ describe("resolveQuota", () => {
     expect(q.allowed).toBe(false);
     expect(q.quota).toBe(PLANS.pro.tokenQuota);
     expect(q.resetAt).toBe("2026-08-01T00:00:00.000Z");
+  });
+  it("allows the request one token below quota", () => {
+    const q = resolveQuota(freeProfile, PLANS.free.tokenQuota - 1, NOW);
+    expect(q.allowed).toBe(true);
   });
 });
