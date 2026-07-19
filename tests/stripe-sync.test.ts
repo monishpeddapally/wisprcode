@@ -44,4 +44,16 @@ describe("subscriptionPatch", () => {
       expect(patch.plan_status).toBe("canceled");
     }
   });
+
+  it("returns null periods when neither item nor top level has them", () => {
+    const patch = subscriptionPatch({ status: "past_due" });
+    expect(patch.current_period_start).toBeNull();
+    expect(patch.current_period_end).toBeNull();
+  });
+
+  it("preserves unix epoch 0 as a real timestamp, not null", () => {
+    const patch = subscriptionPatch({ status: "active", current_period_start: 0, current_period_end: 0 });
+    expect(patch.current_period_start).toBe("1970-01-01T00:00:00.000Z");
+    expect(patch.current_period_end).toBe("1970-01-01T00:00:00.000Z");
+  });
 });
