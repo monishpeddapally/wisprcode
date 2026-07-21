@@ -8,6 +8,7 @@ export default function DesktopHandoff() {
   const [email, setEmail] = useState("");
   const [sent, setSent] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
 
   useEffect(() => {
     getSupabaseBrowser()
@@ -28,12 +29,17 @@ export default function DesktopHandoff() {
   async function signIn(e: React.FormEvent) {
     e.preventDefault();
     setError(null);
-    const { error } = await getSupabaseBrowser().auth.signInWithOtp({
-      email,
-      options: { emailRedirectTo: `${window.location.origin}/auth/desktop` },
-    });
-    if (error) setError(error.message);
-    else setSent(true);
+    setBusy(true);
+    try {
+      const { error } = await getSupabaseBrowser().auth.signInWithOtp({
+        email,
+        options: { emailRedirectTo: `${window.location.origin}/auth/desktop` },
+      });
+      if (error) setError(error.message);
+      else setSent(true);
+    } finally {
+      setBusy(false);
+    }
   }
 
   if (state === "checking") return null;
@@ -64,7 +70,7 @@ export default function DesktopHandoff() {
             placeholder="you@example.com"
             className="border border-line-2 bg-card px-3 py-2 font-mono text-sm text-ink outline-none focus:border-ink"
           />
-          <button type="submit" className="btn btn-red">
+          <button type="submit" disabled={busy} className="btn btn-red">
             Sign in to the app
           </button>
           {error && (
