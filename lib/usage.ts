@@ -42,17 +42,19 @@ export async function recordUsage(args: {
   model: string;
   inputTokens: number;
   outputTokens: number;
-}): Promise<void> {
+}): Promise<number | null> {
   const admin = getSupabaseAdmin();
   const tokens = args.inputTokens + args.outputTokens;
 
+  let totalTokensUsed: number | null = null;
   if (tokens > 0) {
-    const { error } = await admin.rpc("consume_tokens", {
+    const { data, error } = await admin.rpc("consume_tokens", {
       p_user_id: args.userId,
       p_period_start: args.periodStart,
       p_tokens: tokens,
     });
     if (error) throw new Error(`consume_tokens failed: ${error.message}`);
+    totalTokensUsed = data;
   }
 
   const { error: logError } = await admin.from("usage_events").insert({
@@ -64,4 +66,6 @@ export async function recordUsage(args: {
   });
   // Log failure must not fail the request — the counter (enforcement) already advanced.
   if (logError) console.error("[usage] event log failed:", logError.message);
+
+  return totalTokensUsed;
 }

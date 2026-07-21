@@ -70,7 +70,7 @@ export async function POST(req: NextRequest) {
 
     const inputTokens = response.usage.input_tokens;
     const outputTokens = response.usage.output_tokens;
-    await recordUsage({
+    const totalTokensUsed = await recordUsage({
       userId: user.id,
       periodStart: periodStartFor(profile, now),
       kind: "codegen",
@@ -83,7 +83,7 @@ export async function POST(req: NextRequest) {
       ok: true,
       code: stripFences(text),
       usage: {
-        used: quota.used + inputTokens + outputTokens,
+        used: totalTokensUsed ?? quota.used + inputTokens + outputTokens,
         quota: quota.quota,
         reset_at: quota.resetAt,
       },

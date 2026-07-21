@@ -61,11 +61,17 @@ export async function POST(req: NextRequest) {
           event.type === "customer.subscription.deleted"
             ? { plan: "free", plan_status: "canceled" }
             : subscriptionPatch(sub as unknown as Parameters<typeof subscriptionPatch>[0]);
-        const { error } = await admin
+        const { data, error } = await admin
           .from("profiles")
           .update(patch)
-          .eq("stripe_subscription_id", sub.id);
+          .eq("stripe_subscription_id", sub.id)
+          .select("user_id");
         if (error) throw new Error(error.message);
+        if (!data || data.length === 0) {
+          console.warn(
+            `[webhook] ${event.type} matched no profile for subscription ${sub.id} — possible out-of-order delivery or unprovisioned user`
+          );
+        }
         break;
       }
 
