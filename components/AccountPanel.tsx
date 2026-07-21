@@ -47,12 +47,17 @@ export default function AccountPanel() {
   async function signIn(e: React.FormEvent) {
     e.preventDefault();
     setError(null);
-    const { error } = await getSupabaseBrowser().auth.signInWithOtp({
-      email,
-      options: { emailRedirectTo: `${window.location.origin}/account` },
-    });
-    if (error) setError(error.message);
-    else setSent(true);
+    setBusy(true);
+    try {
+      const { error } = await getSupabaseBrowser().auth.signInWithOtp({
+        email,
+        options: { emailRedirectTo: `${window.location.origin}/account` },
+      });
+      if (error) setError(error.message);
+      else setSent(true);
+    } finally {
+      setBusy(false);
+    }
   }
 
   async function goTo(path: "/api/stripe/checkout" | "/api/stripe/portal") {
@@ -64,9 +69,11 @@ export default function AccountPanel() {
         method: "POST",
         headers: { Authorization: `Bearer ${session.access_token}` },
       });
-      const data = await res.json();
+      const data = await res.json().catch(() => ({}));
       if (data.ok && data.url) window.location.href = data.url;
       else setError("Something went wrong. Please retry.");
+    } catch {
+      setError("Network error. Check your connection and try again.");
     } finally {
       setBusy(false);
     }
@@ -83,7 +90,11 @@ export default function AccountPanel() {
           </p>
         ) : (
           <form onSubmit={signIn} className="flex flex-col gap-3">
+            <label htmlFor="account-email" className="sr-only">
+              Email address
+            </label>
             <input
+              id="account-email"
               type="email"
               required
               value={email}
@@ -91,11 +102,11 @@ export default function AccountPanel() {
               placeholder="you@example.com"
               className="border border-line-2 bg-card px-3 py-2 font-mono text-sm text-ink outline-none focus:border-ink"
             />
-            <button type="submit" className="btn btn-red">
+            <button type="submit" disabled={busy} className="btn btn-red">
               Send sign-in link
             </button>
             {error && (
-              <p className="font-mono text-xs" style={{ color: "var(--red-ink)" }}>
+              <p role="alert" className="font-mono text-xs" style={{ color: "var(--red-ink)" }}>
                 {error}
               </p>
             )}
@@ -159,7 +170,7 @@ export default function AccountPanel() {
         </button>
       )}
       {error && (
-        <p className="font-mono text-xs" style={{ color: "var(--red-ink)" }}>
+        <p role="alert" className="font-mono text-xs" style={{ color: "var(--red-ink)" }}>
           {error}
         </p>
       )}
