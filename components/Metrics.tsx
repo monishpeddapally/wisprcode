@@ -1,18 +1,22 @@
 import Reveal from "./Reveal";
 
 const STATS = [
-  { big: "≈3×", label: "faster than typing", sub: "for everyday code" },
-  { big: "150", label: "words / minute spoken", sub: "vs. ~60 typed" },
-  { big: "0", label: "context switches", sub: "never leave your editor" },
+  { big: "1 hold", label: "from thought to request", sub: "no separate chat tab" },
+  { big: "local", label: "context by default", sub: "select only what matters" },
+  { big: "→ cursor", label: "where the answer goes", sub: "no copy-paste loop" },
 ];
 
 export default function Metrics() {
   return (
     <section className="mx-auto max-w-6xl px-5 py-20 sm:px-8">
       <Reveal>
+        <div className="mb-10 flex items-center gap-4">
+          <span className="label">05 / WORKFLOW</span>
+          <span className="h-px flex-1 bg-line" />
+        </div>
         <p className="serif mx-auto max-w-2xl text-center text-[1.35rem] italic leading-snug text-ink-2">
-          You think faster than you type. wisprcode closes the gap between the
-          two.
+          The best AI coding interface is the one that disappears back into the
+          work.
         </p>
       </Reveal>
 
@@ -21,7 +25,7 @@ export default function Metrics() {
           <Reveal key={s.label} delay={i * 90}>
             <div className="px-6 py-10 text-center">
               <div
-                className="display text-[clamp(3rem,7vw,4.75rem)] leading-none"
+                className="display text-[clamp(2.5rem,6vw,4.25rem)] leading-none"
                 style={{ color: "var(--red-ink)" }}
               >
                 {s.big}
