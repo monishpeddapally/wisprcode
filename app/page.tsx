@@ -2,6 +2,7 @@ import Nav from "@/components/Nav";
 import Hero from "@/components/Hero";
 import StackStrip from "@/components/StackStrip";
 import Problem from "@/components/Problem";
+import WhyNow from "@/components/WhyNow";
 import HowItWorks from "@/components/HowItWorks";
 import TokenEfficiency from "@/components/TokenEfficiency";
 import Features from "@/components/Features";
@@ -18,6 +19,7 @@ export default function Home() {
         <Hero />
         <StackStrip />
         <Problem />
+        <WhyNow />
         <HowItWorks />
         <TokenEfficiency />
         <Features />
