@@ -49,7 +49,7 @@ export default function Hero() {
           >
             <span className="flex items-center gap-2">
               <span className="live-dot" aria-hidden />
-              <span className="label">Private beta — onboarding now</span>
+              <span className="label">Private beta — early access list open</span>
             </span>
           </div>
         </div>
