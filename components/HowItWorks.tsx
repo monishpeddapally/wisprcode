@@ -26,13 +26,15 @@ export default function HowItWorks() {
   return (
     <section id="how" className="mx-auto max-w-6xl px-5 py-24 sm:px-8 lg:py-32">
       <SectionHeader
-        index="02 / PRODUCT"
+        index="03 / PRODUCT"
         eyebrow="How it works"
         title={
           <>
             Point at the code.
             <br />
-            Say the <span className="italic" style={{ color: "var(--red-ink)" }}>intent.</span>
+            Say the <span className="italic" style={{ color: "var(--red-ink)" }}>
+              intent.
+            </span>
           </>
         }
         lede="wisprcode makes the current editor state the interface. You provide only the relevant code and the change you want, then keep moving."
