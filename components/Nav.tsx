@@ -2,9 +2,9 @@ import Wordmark from "./Wordmark";
 
 const links = [
   { href: "#problem", label: "Problem" },
+  { href: "#why-now", label: "Why now" },
   { href: "#how", label: "Product" },
   { href: "#tokens", label: "Token efficiency" },
-  { href: "#features", label: "Capabilities" },
 ];
 
 export default function Nav() {
