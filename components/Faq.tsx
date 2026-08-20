@@ -36,7 +36,7 @@ export default function Faq() {
   return (
     <section id="faq" className="border-t border-line bg-paper-2/40">
       <div className="mx-auto max-w-6xl px-5 py-24 sm:px-8 lg:py-32">
-        <SectionHeader index="06 / DETAILS" eyebrow="FAQ" title="Questions, answered." />
+        <SectionHeader index="07 / DETAILS" eyebrow="FAQ" title="Questions, answered." />
 
         <div className="mt-14 border-t border-line">
           {QA.map((item, i) => (
