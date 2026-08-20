@@ -4,21 +4,21 @@ import SectionHeader from "./SectionHeader";
 const STEPS = [
   {
     n: "01",
-    title: "Speak",
-    detail: "⌥ Space → talk",
-    body: "Hold a hotkey and describe the function, the fix, the query — in plain language, at the pace you think. No syntax required.",
+    title: "Point",
+    detail: "select context",
+    body: "Select the exact code you want to change. No file dump, no giant prompt, no explaining where the problem lives.",
   },
   {
     n: "02",
-    title: "Understand",
-    detail: "intent → code",
-    body: "wisprcode reads your open file, your cursor, and your project's conventions, then turns intent into idiomatic code for your stack.",
+    title: "Speak",
+    detail: "hold Right ⌥",
+    body: "Say what you want in plain English: refactor this, add validation, make it async, write the query, fix the bug.",
   },
   {
     n: "03",
     title: "Insert",
     detail: "→ at cursor",
-    body: "The result lands exactly where your cursor is — formatted, named, and indented to match. No copy-paste, no tab away.",
+    body: "wisprcode turns intent plus task-local context into code and puts the result back where you are already working.",
   },
 ];
 
@@ -26,18 +26,16 @@ export default function HowItWorks() {
   return (
     <section id="how" className="mx-auto max-w-6xl px-5 py-24 sm:px-8 lg:py-32">
       <SectionHeader
-        index="01 / FLOW"
+        index="02 / PRODUCT"
         eyebrow="How it works"
         title={
           <>
-            From spoken intent to{" "}
-            <span className="italic" style={{ color: "var(--red-ink)" }}>
-              cursor-ready
-            </span>{" "}
-            code.
+            Point at the code.
+            <br />
+            Say the <span className="italic" style={{ color: "var(--red-ink)" }}>intent.</span>
           </>
         }
-        lede="Three steps, one breath. wisprcode lives between your voice and your editor, so the distance from idea to inserted code is a sentence."
+        lede="wisprcode makes the current editor state the interface. You provide only the relevant code and the change you want, then keep moving."
       />
 
       <div className="mt-16 grid gap-px overflow-hidden rounded-lg border border-line bg-line md:grid-cols-3">
