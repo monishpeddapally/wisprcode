@@ -5,16 +5,15 @@ const COLS = [
     head: "Product",
     links: [
       { href: "#how", label: "How it works" },
-      { href: "#features", label: "Features" },
-      { href: "#faq", label: "FAQ" },
-      { href: "#waitlist", label: "Join waitlist" },
+      { href: "#tokens", label: "Token economics" },
+      { href: "#thesis", label: "Thesis" },
+      { href: "#waitlist", label: "Early access" },
     ],
   },
   {
     head: "Company",
     links: [
-      { href: "#", label: "About" },
-      { href: "#", label: "Privacy" },
+      { href: "#faq", label: "FAQ" },
       { href: "mailto:hello@wisprcode.live", label: "Contact" },
     ],
   },
@@ -28,12 +27,10 @@ export default function Footer() {
           <div className="max-w-xs">
             <Wordmark size="text-[1.2rem]" />
             <p className="serif mt-4 text-[0.98rem] leading-relaxed text-muted">
-              Voice-native coding for people who think faster than they type.
+              A context-efficient input layer for AI coding, starting with voice.
             </p>
             <p className="mono mt-6 text-[0.72rem] leading-relaxed text-faint">
-              {/* a quiet terminal flourish */}
-              <span style={{ color: "var(--red)" }}>{">"}</span> echo
-              &quot;say it, ship it&quot;
+              <span style={{ color: "var(--red)" }}>{">"}</span> intent + the context that matters
             </p>
           </div>
 
@@ -62,7 +59,7 @@ export default function Footer() {
           </p>
           <p className="mono flex items-center gap-2 text-[0.72rem] text-faint">
             <span className="live-dot" aria-hidden />
-            private beta · onboarding in waves
+            macOS first · early access list open
           </p>
         </div>
       </div>
