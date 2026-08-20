@@ -1,7 +1,9 @@
 import Nav from "@/components/Nav";
 import Hero from "@/components/Hero";
 import StackStrip from "@/components/StackStrip";
+import Problem from "@/components/Problem";
 import HowItWorks from "@/components/HowItWorks";
+import TokenEfficiency from "@/components/TokenEfficiency";
 import Features from "@/components/Features";
 import Metrics from "@/components/Metrics";
 import WaitlistCta from "@/components/WaitlistCta";
@@ -15,7 +17,9 @@ export default function Home() {
       <main>
         <Hero />
         <StackStrip />
+        <Problem />
         <HowItWorks />
+        <TokenEfficiency />
         <Features />
         <Metrics />
         <WaitlistCta />
