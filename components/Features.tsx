@@ -3,46 +3,46 @@ import SectionHeader from "./SectionHeader";
 
 const FEATURES = [
   {
-    k: "Context-aware",
-    body: "Knows the file you're in, the symbols around your cursor, and the conventions your codebase already follows.",
+    k: "Selection-aware",
+    body: "Operate on the code you actually mean. Select a function or block, speak the change, and use that task-local context instead of dumping whole files.",
+  },
+  {
+    k: "Token-conscious",
+    body: "Keep requests narrow by default. Less irrelevant context means fewer unnecessary input tokens and less noise for the model to sift through.",
   },
   {
     k: "Speaks your stack",
-    body: "TypeScript, Python, Rust, Go, SQL, shell — and the frameworks layered on top. Idiomatic, not generic.",
+    body: "TypeScript, Python, Rust, Go, SQL, shell — and the frameworks layered on top. Code is generated for the language implied by your instruction and context.",
   },
   {
     k: "Works everywhere",
-    body: "A system-wide input layer: your editor, the terminal, code review, commit messages, even Slack.",
+    body: "A system-wide input layer designed to work where you already type: editors, terminals, code review, commit messages, and more.",
   },
   {
-    k: "Edit by voice",
-    body: "“select the function,” “wrap that in try/catch,” “delete the last line.” Navigate and refactor by speaking.",
+    k: "No context switching",
+    body: "The result comes back to the cursor. No bouncing to a separate chat, reconstructing the task, then copying the answer back into your work.",
   },
   {
-    k: "Punctuation, handled",
-    body: "camelCase, snake_case, brackets, indentation — inferred from context so you never dictate a single semicolon.",
-  },
-  {
-    k: "Private by default",
-    body: "Audio is transcribed and discarded. Your speech and your code are never used to train models. Yours stays yours.",
+    k: "Private-minded architecture",
+    body: "The product is being designed around narrow, task-specific context rather than uploading an entire project by default. More local and on-device options are on the roadmap.",
   },
 ];
 
 export default function Features() {
   return (
-    <section id="features" className="border-t border-line bg-paper-2/40">
+    <section id="features" className="bg-paper">
       <div className="mx-auto max-w-6xl px-5 py-24 sm:px-8 lg:py-32">
         <SectionHeader
-          index="02 / CAPABILITIES"
-          eyebrow="Features"
+          index="04 / CAPABILITIES"
+          eyebrow="What compounds"
           title={
             <>
-              Built like a developer tool,
+              A thinner interface
               <br />
-              not a dictation toy.
+              between thought and code.
             </>
           }
-          lede="Speech is the interface. Everything underneath is engineered for the realities of writing software."
+          lede="Voice is only the surface. The real product is reducing the amount of work and context needed to get from intent to a useful code change."
         />
 
         <div className="mt-16 grid grid-cols-1 border-l border-t border-line sm:grid-cols-2 lg:grid-cols-3">
