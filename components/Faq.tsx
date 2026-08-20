@@ -12,7 +12,7 @@ const QA = [
   },
   {
     q: "Where does it work?",
-    a: "wisprcode is being built as a system-wide macOS input layer rather than a single editor plugin, so the goal is to work wherever you already type code and technical text.",
+    a: "wisprcode is being built as a system-wide macOS input layer rather than a single editor plugin. The current product direction is to work across the places where developers type, with editor-specific context integrations layered in over time.",
   },
   {
     q: "Do I have to speak in syntax?",
@@ -24,11 +24,11 @@ const QA = [
   },
   {
     q: "When do I get access?",
-    a: "We onboard in waves to keep quality high. Join the waitlist and we'll email an invite with setup steps as spots open.",
+    a: "Join the early-access list. We’ll use it to invite the first external users as the macOS build is ready for broader testing.",
   },
   {
     q: "What will it cost?",
-    a: "Pricing isn't final yet. Everyone who joins the waitlist before launch gets founding-user pricing, locked in.",
+    a: "Pricing has not been finalized yet. The immediate focus is proving that the workflow is fast, reliable, and useful enough to become a daily developer input layer.",
   },
 ];
 
@@ -36,7 +36,7 @@ export default function Faq() {
   return (
     <section id="faq" className="border-t border-line bg-paper-2/40">
       <div className="mx-auto max-w-6xl px-5 py-24 sm:px-8 lg:py-32">
-        <SectionHeader index="07 / DETAILS" eyebrow="FAQ" title="Questions, answered." />
+        <SectionHeader index="08 / DETAILS" eyebrow="FAQ" title="Questions, answered." />
 
         <div className="mt-14 border-t border-line">
           {QA.map((item, i) => (
