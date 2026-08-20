@@ -14,27 +14,25 @@ export default function Hero() {
             className="eyebrow rise"
             style={{ animationDelay: "0.05s" }}
           >
-            Voice-native coding
+            The voice layer for AI coding
           </span>
 
           <h1
             className="display rise mt-6 text-[clamp(2.3rem,6.4vw,4.5rem)]"
             style={{ animationDelay: "0.12s" }}
           >
-            Your voice is the{" "}
-            <span className="italic" style={{ color: "var(--red-ink)" }}>
-              fastest
-            </span>{" "}
-            way to write code.
+            Say the change.
+            <br />
+            Send only what <span className="italic" style={{ color: "var(--red-ink)" }}>matters.</span>
           </h1>
 
           <p
             className="serif rise mt-6 max-w-md text-[1.12rem] leading-relaxed text-ink-2"
             style={{ animationDelay: "0.2s" }}
           >
-            wisprcode turns natural speech into precise, context-aware code —
-            in your editor, your terminal, anywhere you type. Dictate
-            functions, refactors, and queries without touching the keyboard.
+            wisprcode turns your voice and the code you select into precise,
+            cursor-ready edits. Less prompt writing, less pasted context, fewer
+            unnecessary input tokens, and no leaving your editor.
           </p>
 
           <div
