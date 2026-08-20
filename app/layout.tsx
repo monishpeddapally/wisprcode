@@ -16,9 +16,9 @@ const mono = JetBrains_Mono({
   display: "swap",
 });
 
-const title = "wisprcode — your voice is the fastest way to write code";
+const title = "wisprcode — say the change. send only what matters.";
 const description =
-  "Speak naturally; wisprcode writes precise, context-aware code in your editor, terminal, anywhere. Join the waitlist.";
+  "Voice-to-code with task-local context. Select the relevant code, speak the change, and reduce prompt friction and unnecessary input tokens.";
 
 export const metadata: Metadata = {
   title,
@@ -29,6 +29,8 @@ export const metadata: Metadata = {
     "dictation for developers",
     "speech to code",
     "AI coding",
+    "token efficient AI coding",
+    "developer productivity",
     "wisprcode",
   ],
   openGraph: {
