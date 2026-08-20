@@ -15,20 +15,22 @@ type Example = {
   say: string;
   file: string;
   lang: string;
+  context: string;
   lines: Tok[][];
 };
 
 const EXAMPLES: Example[] = [
   {
-    say: "make me a debounce hook, three hundred millisecond default",
+    say: "make this debounce hook support an immediate option",
     file: "useDebounce.ts",
     lang: "TypeScript",
+    context: "useDebounce() selected",
     lines: [
-      [["d", "// debounce any value — 300ms default"]],
+      [["d", "// selected function → add immediate mode"]],
       [
         ["t", "export function "],
         ["a", "useDebounce"],
-        ["t", "<T>(value: T, delay = 300) {"],
+        ["t", "<T>(value: T, delay = 300, immediate = false) {"],
       ],
       [
         ["t", "  const [v, setV] = "],
@@ -36,19 +38,23 @@ const EXAMPLES: Example[] = [
         ["t", "(value)"],
       ],
       [["t", "  "], ["a", "useEffect"], ["t", "(() => {"]],
-      [["t", "    const id = setTimeout(() => setV(value), delay)"]],
-      [["t", "    return () => clearTimeout(id)"]],
-      [["t", "  }, [value, delay])"]],
+      [["t", "    if (immediate) setV(value)"]],
+      [["t", "    else {"]],
+      [["t", "      const id = setTimeout(() => setV(value), delay)"]],
+      [["t", "      return () => clearTimeout(id)"]],
+      [["t", "    }"]],
+      [["t", "  }, [value, delay, immediate])"]],
       [["t", "  return v"]],
       [["t", "}"]],
     ],
   },
   {
-    say: "add a GET route returning the signed-in user as JSON",
+    say: "add an unauthorized check before returning the user",
     file: "app/api/me/route.ts",
     lang: "TypeScript",
+    context: "GET() selected",
     lines: [
-      [["d", "// returns the current user, or 401"]],
+      [["d", "// selected route → add auth guard"]],
       [
         ["t", "export async function "],
         ["a", "GET"],
@@ -68,6 +74,7 @@ const EXAMPLES: Example[] = [
     say: "top five customers by revenue this month",
     file: "top_customers.sql",
     lang: "SQL",
+    context: "new query",
     lines: [
       [["d", "-- highest spend, current month"]],
       [["a", "select"], ["t", " c.name, "], ["a", "sum"], ["t", "(o.total) as revenue"]],
@@ -117,7 +124,7 @@ export default function Terminal() {
     ).matches;
     if (reduced.current) {
       setPhase("hold");
-      setCount(EXAMPLES[0].lines.flat().length); // fully revealed, no loop
+      setCount(flatten(EXAMPLES[0]).length); // fully revealed, no loop
     }
   }, []);
 
@@ -185,16 +192,17 @@ export default function Terminal() {
         <span className="mono ml-auto hidden text-[0.7rem] text-faint sm:inline">
           hold{" "}
           <kbd className="rounded border border-line-2 bg-paper-2 px-1.5 py-0.5 text-ink-2">
-            ⌥ Space
+            Right ⌥
           </kbd>{" "}
           to talk
         </span>
       </div>
 
       {/* file tab */}
-      <div className="flex items-center gap-3 border-b border-line px-4 py-2">
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 border-b border-line px-4 py-2">
         <span className="mono text-[0.72rem] text-ink-2">{ex.file}</span>
         <span className="h-[3px] w-7 rounded-full" style={{ background: "var(--red)" }} />
+        <span className="mono text-[0.68rem] text-red">{ex.context}</span>
         <span className="label ml-auto">{ex.lang}</span>
       </div>
 
@@ -252,7 +260,7 @@ export default function Terminal() {
               <div className="flex items-center gap-2 text-faint">
                 <span>
                   {phase === "listen"
-                    ? "// waiting for the next instruction"
+                    ? "// selected context ready"
                     : "// transcribing…"}
                 </span>
                 <span className="caret" aria-hidden />
