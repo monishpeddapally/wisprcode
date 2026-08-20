@@ -11,7 +11,7 @@ export default function Metrics() {
     <section className="mx-auto max-w-6xl px-5 py-20 sm:px-8">
       <Reveal>
         <div className="mb-10 flex items-center gap-4">
-          <span className="label">05 / WORKFLOW</span>
+          <span className="label">06 / WORKFLOW</span>
           <span className="h-px flex-1 bg-line" />
         </div>
         <p className="serif mx-auto max-w-2xl text-center text-[1.35rem] italic leading-snug text-ink-2">
