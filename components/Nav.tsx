@@ -4,7 +4,8 @@ const links = [
   { href: "#problem", label: "Problem" },
   { href: "#why-now", label: "Why now" },
   { href: "#how", label: "Product" },
-  { href: "#tokens", label: "Token efficiency" },
+  { href: "#tokens", label: "Token economics" },
+  { href: "#thesis", label: "Thesis" },
 ];
 
 export default function Nav() {
@@ -15,7 +16,7 @@ export default function Nav() {
           <Wordmark />
         </a>
 
-        <div className="hidden items-center gap-8 text-[0.82rem] md:flex">
+        <div className="hidden items-center gap-7 text-[0.8rem] lg:flex">
           {links.map((l) => (
             <a key={l.href} href={l.href} className="navlink">
               {l.label}
@@ -24,7 +25,7 @@ export default function Nav() {
         </div>
 
         <a href="#waitlist" className="btn btn-ghost text-[0.8rem]">
-          Join waitlist
+          Early access
         </a>
       </nav>
     </header>
