@@ -13,7 +13,9 @@ on:
       - "eslint.config.mjs"
       - ".github/workflows/site-ci.yml"
   push:
-    branches: [main]
+    branches:
+      - main
+      - feat/pitch-deck-token-story
 
 jobs:
   validate:
