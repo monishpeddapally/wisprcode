@@ -5,6 +5,7 @@ import Problem from "@/components/Problem";
 import WhyNow from "@/components/WhyNow";
 import HowItWorks from "@/components/HowItWorks";
 import TokenEfficiency from "@/components/TokenEfficiency";
+import WedgeMoat from "@/components/WedgeMoat";
 import Features from "@/components/Features";
 import Metrics from "@/components/Metrics";
 import WaitlistCta from "@/components/WaitlistCta";
@@ -22,6 +23,7 @@ export default function Home() {
         <WhyNow />
         <HowItWorks />
         <TokenEfficiency />
+        <WedgeMoat />
         <Features />
         <Metrics />
         <WaitlistCta />
