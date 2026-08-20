@@ -15,8 +15,8 @@ const FEATURES = [
     body: "TypeScript, Python, Rust, Go, SQL, shell — and the frameworks layered on top. Code is generated for the language implied by your instruction and context.",
   },
   {
-    k: "Works everywhere",
-    body: "A system-wide input layer designed to work where you already type: editors, terminals, code review, commit messages, and more.",
+    k: "System-wide by design",
+    body: "Built as a macOS input layer rather than a single editor plugin, with the goal of following you across the places where technical work gets typed.",
   },
   {
     k: "No context switching",
@@ -33,7 +33,7 @@ export default function Features() {
     <section id="features" className="bg-paper">
       <div className="mx-auto max-w-6xl px-5 py-24 sm:px-8 lg:py-32">
         <SectionHeader
-          index="05 / CAPABILITIES"
+          index="06 / CAPABILITIES"
           eyebrow="What compounds"
           title={
             <>
