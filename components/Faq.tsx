@@ -4,19 +4,23 @@ import SectionHeader from "./SectionHeader";
 const QA = [
   {
     q: "What exactly is wisprcode?",
-    a: "A voice-to-code layer for developers. Think dictation, but it understands code, your cursor context, and your stack — so plain speech becomes precise, idiomatic code.",
+    a: "A voice-to-code input layer for developers. Select the code you mean, say the change you want, and wisprcode turns that task-local context into code that goes back into your workflow.",
+  },
+  {
+    q: "How can it reduce token usage?",
+    a: "The main mechanism is narrower context. Instead of pasting whole files or carrying a long AI chat history into every request, wisprcode is designed to send the instruction plus the specific code relevant to that task. That can reduce input tokens on context-heavy requests, although actual savings depend on the task and model.",
   },
   {
     q: "Where does it work?",
-    a: "Anywhere you type. VS Code, Cursor, JetBrains, Neovim, the terminal, and beyond — it runs as a system-wide input layer rather than a single plugin.",
+    a: "wisprcode is being built as a system-wide macOS input layer rather than a single editor plugin, so the goal is to work wherever you already type code and technical text.",
   },
   {
     q: "Do I have to speak in syntax?",
-    a: "No. Talk the way you'd explain it to a teammate — “map over the users and return their emails” — and wisprcode writes the code, brackets and all.",
+    a: "No. Speak the intent the way you would explain it to a teammate — “add validation here” or “make this async and handle errors” — and let the code context carry the syntax signal.",
   },
   {
-    q: "Is my audio or code used to train models?",
-    a: "No. Audio is transcribed and then discarded, and your code never leaves to train anything. Privacy is the default, not a setting.",
+    q: "What context does it use?",
+    a: "The current direction is deliberately task-local: your spoken instruction plus the code you select. Richer editor and project context can be layered in later without making whole-repo uploads the default.",
   },
   {
     q: "When do I get access?",
@@ -32,7 +36,7 @@ export default function Faq() {
   return (
     <section id="faq" className="border-t border-line bg-paper-2/40">
       <div className="mx-auto max-w-6xl px-5 py-24 sm:px-8 lg:py-32">
-        <SectionHeader index="03 / DETAILS" eyebrow="FAQ" title="Questions, answered." />
+        <SectionHeader index="06 / DETAILS" eyebrow="FAQ" title="Questions, answered." />
 
         <div className="mt-14 border-t border-line">
           {QA.map((item, i) => (
