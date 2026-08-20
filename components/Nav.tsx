@@ -1,9 +1,10 @@
 import Wordmark from "./Wordmark";
 
 const links = [
-  { href: "#how", label: "How it works" },
-  { href: "#features", label: "Features" },
-  { href: "#faq", label: "FAQ" },
+  { href: "#problem", label: "Problem" },
+  { href: "#how", label: "Product" },
+  { href: "#tokens", label: "Token efficiency" },
+  { href: "#features", label: "Capabilities" },
 ];
 
 export default function Nav() {
@@ -14,7 +15,7 @@ export default function Nav() {
           <Wordmark />
         </a>
 
-        <div className="hidden items-center gap-9 text-[0.82rem] md:flex">
+        <div className="hidden items-center gap-8 text-[0.82rem] md:flex">
           {links.map((l) => (
             <a key={l.href} href={l.href} className="navlink">
               {l.label}
