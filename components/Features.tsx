@@ -33,7 +33,7 @@ export default function Features() {
     <section id="features" className="bg-paper">
       <div className="mx-auto max-w-6xl px-5 py-24 sm:px-8 lg:py-32">
         <SectionHeader
-          index="04 / CAPABILITIES"
+          index="05 / CAPABILITIES"
           eyebrow="What compounds"
           title={
             <>
