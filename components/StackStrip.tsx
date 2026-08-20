@@ -14,12 +14,12 @@ const TOOLS = [
 export default function StackStrip() {
   return (
     <section
-      aria-label="Supported environments"
+      aria-label="Target coding environments"
       className="border-y border-line bg-paper-2/50"
     >
       <div className="mx-auto flex max-w-6xl flex-col items-center gap-5 px-5 py-8 sm:px-8">
         <p className="label text-center">
-          A system-wide layer — works where you already code
+          System-wide by design — not locked to one editor
         </p>
 
         <div className="ticker-mask relative w-full overflow-hidden">
