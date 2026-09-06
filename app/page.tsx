@@ -4,7 +4,7 @@ import StackStrip from "@/components/StackStrip";
 import HowItWorks from "@/components/HowItWorks";
 import Features from "@/components/Features";
 import Metrics from "@/components/Metrics";
-import WaitlistCta from "@/components/WaitlistCta";
+import DownloadCta from "@/components/DownloadCta";
 import Faq from "@/components/Faq";
 import Footer from "@/components/Footer";
 
@@ -18,7 +18,7 @@ export default function Home() {
         <HowItWorks />
         <Features />
         <Metrics />
-        <WaitlistCta />
+        <DownloadCta />
         <Faq />
       </main>
       <Footer />

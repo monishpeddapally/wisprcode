@@ -19,7 +19,7 @@ export default function StackStrip() {
     >
       <div className="mx-auto flex max-w-6xl flex-col items-center gap-5 px-5 py-8 sm:px-8">
         <p className="label text-center">
-          A system-wide layer — works where you already code
+          A system-wide layer, wherever you already code
         </p>
 
         <div className="ticker-mask relative w-full overflow-hidden">

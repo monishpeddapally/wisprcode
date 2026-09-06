@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 
 /* ----------------------------------------------------------------
    Content: what someone says → what wisprcode writes.
@@ -24,7 +24,7 @@ const EXAMPLES: Example[] = [
     file: "useDebounce.ts",
     lang: "TypeScript",
     lines: [
-      [["d", "// debounce any value — 300ms default"]],
+      [["d", "// debounce any value, 300ms default"]],
       [
         ["t", "export function "],
         ["a", "useDebounce"],
@@ -102,35 +102,32 @@ const COLOR: Record<Tok[0], string> = {
   a: "var(--red-ink)",
 };
 
+function subscribeToReducedMotion(onChange: () => void) {
+  const query = window.matchMedia("(prefers-reduced-motion: reduce)");
+  query.addEventListener("change", onChange);
+  return () => query.removeEventListener("change", onChange);
+}
+
+function getReducedMotion() {
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
 export default function Terminal() {
   const [idx, setIdx] = useState(0);
   const [phase, setPhase] = useState<Phase>("listen");
   const [count, setCount] = useState(0);
-  const reduced = useRef(false);
+  const reduced = useSyncExternalStore(
+    subscribeToReducedMotion,
+    getReducedMotion,
+    () => false
+  );
 
   const ex = EXAMPLES[idx];
   const cells = useMemo(() => flatten(ex), [ex]);
 
-  useEffect(() => {
-    reduced.current = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-    if (reduced.current) {
-      setPhase("hold");
-      setCount(EXAMPLES[0].lines.flat().length); // fully revealed, no loop
-    }
-  }, []);
-
-  // reset when the example changes
-  useEffect(() => {
-    if (reduced.current) return;
-    setPhase("listen");
-    setCount(0);
-  }, [idx]);
-
   // the state machine: listen → speak → type (char by char) → hold → next
   useEffect(() => {
-    if (reduced.current) return;
+    if (reduced) return;
     let t: ReturnType<typeof setTimeout>;
 
     if (phase === "listen") {
@@ -147,15 +144,19 @@ export default function Terminal() {
         t = setTimeout(() => setPhase("hold"), 200);
       }
     } else if (phase === "hold") {
-      t = setTimeout(() => setIdx((i) => (i + 1) % EXAMPLES.length), 2600);
+      t = setTimeout(() => {
+        setPhase("listen");
+        setCount(0);
+        setIdx((i) => (i + 1) % EXAMPLES.length);
+      }, 2600);
     }
 
     return () => clearTimeout(t);
-  }, [phase, count, cells.length]);
+  }, [phase, count, cells, reduced]);
 
-  const revealed = reduced.current ? cells : cells.slice(0, count);
+  const revealed = reduced ? cells : cells.slice(0, count);
   const typing = phase === "type" && count < cells.length;
-  const showCode = phase === "type" || phase === "hold";
+  const showCode = reduced || phase === "type" || phase === "hold";
 
   // regroup revealed cells back into lines of same-kind spans
   const lines: Tok[][] = [];
@@ -180,12 +181,12 @@ export default function Terminal() {
         <span className="dot" style={{ background: "#e6c34a" }} />
         <span className="dot" style={{ background: "#cdccc4" }} />
         <span className="mono ml-2 text-[0.72rem] text-faint">
-          wisprcode — voice session
+          wisprcode: voice session
         </span>
         <span className="mono ml-auto hidden text-[0.7rem] text-faint sm:inline">
           hold{" "}
           <kbd className="rounded border border-line-2 bg-paper-2 px-1.5 py-0.5 text-ink-2">
-            ⌥ Space
+            Right ⌥
           </kbd>{" "}
           to talk
         </span>

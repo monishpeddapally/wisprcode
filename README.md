@@ -1,6 +1,6 @@
 # wisprcode
 
-Landing page + waitlist for **wisprcode** — voice-native coding (Wispr Flow, but for code).
+Product and download site for **wisprcode**, a voice-to-code app for macOS.
 
 Built with Next.js (App Router) + TypeScript + Tailwind v4. Light, cool-neutral
 paper palette with a single vermilion accent; `Newsreader` serif for the human
@@ -21,12 +21,13 @@ app/
   layout.tsx            fonts + metadata
   page.tsx              composes the landing sections
   globals.css           design tokens, atmosphere, animations
-  api/waitlist/route.ts POST endpoint (validation, honeypot, rate limit)
+  api/waitlist/route.ts legacy waitlist endpoint (not linked publicly)
 components/
   Terminal.tsx          the animated voice -> code centerpiece
   Hero.tsx · Nav.tsx · Features.tsx · HowItWorks.tsx · Metrics.tsx
-  WaitlistCta.tsx · Faq.tsx · Footer.tsx · WaitlistForm.tsx · Reveal.tsx
+  DownloadCta.tsx · DownloadButtons.tsx · Faq.tsx · Footer.tsx · Reveal.tsx
 lib/
+  downloads.ts          current version and public macOS release URLs
   validate-email.ts     normalize + validate (+ disposable-domain check)
   waitlist-store.ts     pluggable store — file-based by default
 ```

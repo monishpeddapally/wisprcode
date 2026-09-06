@@ -16,9 +16,9 @@ const mono = JetBrains_Mono({
   display: "swap",
 });
 
-const title = "wisprcode — your voice is the fastest way to write code";
+const title = "wisprcode: your voice is the fastest way to write code";
 const description =
-  "Speak naturally; wisprcode writes precise, context-aware code in your editor, terminal, anywhere. Join the waitlist.";
+  "Hold Right Option, describe the code you need, and insert it at your cursor. Download the private beta for macOS.";
 
 export const metadata: Metadata = {
   title,

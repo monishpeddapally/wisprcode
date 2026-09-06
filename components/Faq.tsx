@@ -4,27 +4,27 @@ import SectionHeader from "./SectionHeader";
 const QA = [
   {
     q: "What exactly is wisprcode?",
-    a: "A voice-to-code layer for developers. Think dictation, but it understands code, your cursor context, and your stack — so plain speech becomes precise, idiomatic code.",
+    a: "A macOS menu-bar app that turns a spoken coding instruction into code and inserts it at your cursor.",
   },
   {
     q: "Where does it work?",
-    a: "Anywhere you type. VS Code, Cursor, JetBrains, Neovim, the terminal, and beyond — it runs as a system-wide input layer rather than a single plugin.",
+    a: "Anywhere macOS can paste text, including editors, terminals, code review tools, and browser text fields. It requires macOS 12 or newer, Microphone access, and Accessibility access.",
   },
   {
     q: "Do I have to speak in syntax?",
-    a: "No. Talk the way you'd explain it to a teammate — “map over the users and return their emails” — and wisprcode writes the code, brackets and all.",
+    a: "No. Talk the way you would explain it to a teammate, for example, “map over the users and return their emails.”",
   },
   {
-    q: "Is my audio or code used to train models?",
-    a: "No. Audio is transcribed and then discarded, and your code never leaves to train anything. Privacy is the default, not a setting.",
+    q: "What data leaves my Mac?",
+    a: "Your recording is sent to Groq for transcription. The resulting transcript is sent to Anthropic to generate code. wisprcode does not save audio or transcripts to disk, and your API keys are encrypted in macOS Keychain.",
   },
   {
-    q: "When do I get access?",
-    a: "We onboard in waves to keep quality high. Join the waitlist and we'll email an invite with setup steps as spots open.",
+    q: "Which download should I choose?",
+    a: "Choose Apple Silicon for Macs with an M-series chip. Choose Intel for older Intel-based Macs. You can check under Apple menu → About This Mac.",
   },
   {
     q: "What will it cost?",
-    a: "Pricing isn't final yet. Everyone who joins the waitlist before launch gets founding-user pricing, locked in.",
+    a: "The private beta does not require a wisprcode subscription. You bring Groq and Anthropic API keys, and those providers bill usage through your accounts.",
   },
 ];
 

@@ -1,5 +1,5 @@
 import Terminal from "./Terminal";
-import WaitlistForm from "./WaitlistForm";
+import DownloadButtons from "./DownloadButtons";
 
 export default function Hero() {
   return (
@@ -8,7 +8,7 @@ export default function Hero() {
       <div className="grid-bg pointer-events-none absolute inset-0 -z-10" />
 
       <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 pb-20 pt-16 sm:px-8 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:gap-14 lg:pb-28 lg:pt-24">
-        {/* left — message + waitlist */}
+        {/* left — message + downloads */}
         <div className="min-w-0 max-w-xl">
           <span
             className="eyebrow rise"
@@ -32,17 +32,16 @@ export default function Hero() {
             className="serif rise mt-6 max-w-md text-[1.12rem] leading-relaxed text-ink-2"
             style={{ animationDelay: "0.2s" }}
           >
-            wisprcode turns natural speech into precise, context-aware code —
-            in your editor, your terminal, anywhere you type. Dictate
-            functions, refactors, and queries without touching the keyboard.
+            wisprcode turns natural speech into code at your cursor, in your
+            editor, your terminal, or anywhere else you can paste.
           </p>
 
           <div
             className="rise mt-9 max-w-md"
             style={{ animationDelay: "0.28s" }}
-            id="waitlist-top"
+            id="download-top"
           >
-            <WaitlistForm id="hero-email" buttonLabel="Request access" />
+            <DownloadButtons />
           </div>
 
           <div
@@ -51,7 +50,7 @@ export default function Hero() {
           >
             <span className="flex items-center gap-2">
               <span className="live-dot" aria-hidden />
-              <span className="label">Private beta — onboarding now</span>
+              <span className="label">Private beta · ready to download</span>
             </span>
           </div>
         </div>

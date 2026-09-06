@@ -7,7 +7,7 @@ const COLS = [
       { href: "#how", label: "How it works" },
       { href: "#features", label: "Features" },
       { href: "#faq", label: "FAQ" },
-      { href: "#waitlist", label: "Join waitlist" },
+      { href: "#download", label: "Download beta" },
     ],
   },
   {
@@ -58,11 +58,11 @@ export default function Footer() {
 
         <div className="mt-16 flex flex-col items-start justify-between gap-3 border-t border-line pt-6 sm:flex-row sm:items-center">
           <p className="mono text-[0.72rem] text-faint">
-            © {new Date().getFullYear()} wisprcode — all rights reserved.
+            © {new Date().getFullYear()} wisprcode. All rights reserved.
           </p>
           <p className="mono flex items-center gap-2 text-[0.72rem] text-faint">
             <span className="live-dot" aria-hidden />
-            private beta · onboarding in waves
+            private beta · available for macOS
           </p>
         </div>
       </div>

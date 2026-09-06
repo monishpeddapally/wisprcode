@@ -5,20 +5,20 @@ const STEPS = [
   {
     n: "01",
     title: "Speak",
-    detail: "⌥ Space → talk",
-    body: "Hold a hotkey and describe the function, the fix, the query — in plain language, at the pace you think. No syntax required.",
+    detail: "Right ⌥ → talk",
+    body: "Hold the Right Option key and describe the function, fix, or query in plain language. Release the key when you finish.",
   },
   {
     n: "02",
-    title: "Understand",
-    detail: "intent → code",
-    body: "wisprcode reads your open file, your cursor, and your project's conventions, then turns intent into idiomatic code for your stack.",
+    title: "Generate",
+    detail: "speech → code",
+    body: "Groq transcribes your voice, then Anthropic turns the transcript into code using API keys you provide.",
   },
   {
     n: "03",
     title: "Insert",
     detail: "→ at cursor",
-    body: "The result lands exactly where your cursor is — formatted, named, and indented to match. No copy-paste, no tab away.",
+    body: "The result lands at your cursor in the active app, while wisprcode preserves whatever was already on your clipboard.",
   },
 ];
 
@@ -37,7 +37,7 @@ export default function HowItWorks() {
             code.
           </>
         }
-        lede="Three steps, one breath. wisprcode lives between your voice and your editor, so the distance from idea to inserted code is a sentence."
+        lede="Three steps, one breath. wisprcode lives between your voice and the active app, so the distance from an idea to inserted code is a sentence."
       />
 
       <div className="mt-16 grid gap-px overflow-hidden rounded-lg border border-line bg-line md:grid-cols-3">

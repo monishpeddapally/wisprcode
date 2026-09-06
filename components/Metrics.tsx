@@ -1,9 +1,9 @@
 import Reveal from "./Reveal";
 
 const STATS = [
-  { big: "≈3×", label: "faster than typing", sub: "for everyday code" },
-  { big: "150", label: "words / minute spoken", sub: "vs. ~60 typed" },
-  { big: "0", label: "context switches", sub: "never leave your editor" },
+  { big: "1", label: "key to hold", sub: "Right Option" },
+  { big: "2", label: "providers", sub: "bring your own keys" },
+  { big: "0", label: "recordings saved", sub: "audio and transcripts" },
 ];
 
 export default function Metrics() {

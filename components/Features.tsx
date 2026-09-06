@@ -3,28 +3,28 @@ import SectionHeader from "./SectionHeader";
 
 const FEATURES = [
   {
-    k: "Context-aware",
-    body: "Knows the file you're in, the symbols around your cursor, and the conventions your codebase already follows.",
+    k: "One-key flow",
+    body: "Hold Right Option, speak, then release. wisprcode handles transcription, generation, and insertion.",
   },
   {
     k: "Speaks your stack",
-    body: "TypeScript, Python, Rust, Go, SQL, shell — and the frameworks layered on top. Idiomatic, not generic.",
+    body: "Describe TypeScript, Python, Rust, Go, SQL, shell, and more in the words you already use with teammates.",
   },
   {
     k: "Works everywhere",
-    body: "A system-wide input layer: your editor, the terminal, code review, commit messages, even Slack.",
+    body: "A system-wide input layer for your editor, terminal, code review, commit messages, and other text fields.",
   },
   {
-    k: "Edit by voice",
-    body: "“select the function,” “wrap that in try/catch,” “delete the last line.” Navigate and refactor by speaking.",
+    k: "Clipboard-safe",
+    body: "Generated code is pasted at the cursor, then your previous clipboard content is restored.",
   },
   {
-    k: "Punctuation, handled",
-    body: "camelCase, snake_case, brackets, indentation — inferred from context so you never dictate a single semicolon.",
+    k: "Failure recovery",
+    body: "Clear menu-bar status and retry controls help you recover when a provider or network request fails.",
   },
   {
-    k: "Private by default",
-    body: "Audio is transcribed and discarded. Your speech and your code are never used to train models. Yours stays yours.",
+    k: "Private by design",
+    body: "Audio and transcripts are not saved to disk. Your API keys are encrypted in macOS Keychain.",
   },
 ];
 
