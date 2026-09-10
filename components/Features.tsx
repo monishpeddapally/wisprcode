@@ -4,7 +4,7 @@ import SectionHeader from "./SectionHeader";
 const FEATURES = [
   {
     k: "One-key flow",
-    body: "Hold Right Option, speak, then release. wisprcode handles transcription, generation, and insertion.",
+    body: "Hold Right Option, speak, then release. Wispr Code handles transcription, generation, and insertion.",
   },
   {
     k: "Speaks your stack",

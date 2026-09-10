@@ -11,7 +11,7 @@ export default function Metrics() {
     <section className="mx-auto max-w-6xl px-5 py-20 sm:px-8">
       <Reveal>
         <p className="serif mx-auto max-w-2xl text-center text-[1.35rem] italic leading-snug text-ink-2">
-          You think faster than you type. wisprcode closes the gap between the
+          You think faster than you type. Wispr Code closes the gap between the
           two.
         </p>
       </Reveal>

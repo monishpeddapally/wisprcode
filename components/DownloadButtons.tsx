@@ -20,17 +20,17 @@ export default function DownloadButtons({
           href={DOWNLOADS.arm64}
           className="btn btn-red min-h-12 px-6"
         >
-          Download for Apple Silicon
+          Apple Silicon DMG
         </a>
         <a
           href={DOWNLOADS.x64}
           className="btn btn-ghost min-h-12 px-6"
         >
-          Download for Intel
+          Intel DMG
         </a>
       </div>
       <p className="mono mt-3 text-xs text-faint">
-        v{RELEASE_VERSION} · macOS 12+ · signed and notarized
+        v{RELEASE_VERSION} · macOS 12+ · signed, notarized, and stapled
       </p>
     </div>
   );

@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 
 /* ----------------------------------------------------------------
-   Content: what someone says → what wisprcode writes.
+   Content: what someone says → what Wispr Code writes.
    Tokens are tagged so we can tint code without a syntax engine:
      t = ink (normal)   d = dim (comment)   a = accent (vermilion)
    Kept deliberately sparse so red stays an accent, not a theme.
@@ -181,7 +181,7 @@ export default function Terminal() {
         <span className="dot" style={{ background: "#e6c34a" }} />
         <span className="dot" style={{ background: "#cdccc4" }} />
         <span className="mono ml-2 text-[0.72rem] text-faint">
-          wisprcode: voice session
+          Wispr Code: voice session
         </span>
         <span className="mono ml-auto hidden text-[0.7rem] text-faint sm:inline">
           hold{" "}

@@ -15,6 +15,11 @@ export default function DownloadCta() {
           instructions into code anywhere you can paste.
         </p>
         <DownloadButtons centered />
+        <div className="mono mx-auto mt-8 grid max-w-2xl gap-3 text-left text-xs leading-relaxed text-muted sm:grid-cols-3">
+          <p><span className="text-red">01</span> Open the downloaded DMG.</p>
+          <p><span className="text-red">02</span> Drag Wispr Code to Applications.</p>
+          <p><span className="text-red">03</span> Open it from Applications.</p>
+        </div>
         <p className="mono mt-5 text-xs leading-relaxed text-faint">
           Not sure which build? Open Apple menu → About This Mac. M-series Macs
           use Apple Silicon.

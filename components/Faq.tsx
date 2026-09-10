@@ -3,7 +3,7 @@ import SectionHeader from "./SectionHeader";
 
 const QA = [
   {
-    q: "What exactly is wisprcode?",
+    q: "What exactly is Wispr Code?",
     a: "A macOS menu-bar app that turns a spoken coding instruction into code and inserts it at your cursor.",
   },
   {
@@ -16,15 +16,19 @@ const QA = [
   },
   {
     q: "What data leaves my Mac?",
-    a: "Your recording is sent to Groq for transcription. The resulting transcript is sent to Anthropic to generate code. wisprcode does not save audio or transcripts to disk, and your API keys are encrypted in macOS Keychain.",
+    a: "Your recording is sent to Groq for transcription. The resulting transcript is sent to Anthropic to generate code. Wispr Code does not save audio or transcripts to disk, and your API keys are encrypted using macOS Keychain-backed storage.",
   },
   {
     q: "Which download should I choose?",
     a: "Choose Apple Silicon for Macs with an M-series chip. Choose Intel for older Intel-based Macs. You can check under Apple menu → About This Mac.",
   },
   {
+    q: "How do I install it?",
+    a: "Open the downloaded DMG, drag Wispr Code to the Applications folder, then open it from Applications. If you launch the app from somewhere else, it can offer to move itself for you.",
+  },
+  {
     q: "What will it cost?",
-    a: "The private beta does not require a wisprcode subscription. You bring Groq and Anthropic API keys, and those providers bill usage through your accounts.",
+    a: "The private beta does not require a Wispr Code subscription. You bring Groq and Anthropic API keys, and those providers bill usage through your accounts.",
   },
 ];
 

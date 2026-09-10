@@ -18,7 +18,7 @@ const STEPS = [
     n: "03",
     title: "Insert",
     detail: "→ at cursor",
-    body: "The result lands at your cursor in the active app, while wisprcode preserves whatever was already on your clipboard.",
+    body: "The result lands at your cursor in the active app, while Wispr Code preserves whatever was already on your clipboard.",
   },
 ];
 
@@ -37,7 +37,7 @@ export default function HowItWorks() {
             code.
           </>
         }
-        lede="Three steps, one breath. wisprcode lives between your voice and the active app, so the distance from an idea to inserted code is a sentence."
+        lede="Three steps, one breath. Wispr Code lives between your voice and the active app, so the distance from an idea to inserted code is a sentence."
       />
 
       <div className="mt-16 grid gap-px overflow-hidden rounded-lg border border-line bg-line md:grid-cols-3">

@@ -1,6 +1,6 @@
-# wisprcode
+# Wispr Code
 
-Product and download site for **wisprcode**, a voice-to-code app for macOS.
+Product and download site for **Wispr Code**, a voice-to-code app for macOS.
 
 Built with Next.js (App Router) + TypeScript + Tailwind v4. Light, cool-neutral
 paper palette with a single vermilion accent; `Newsreader` serif for the human
@@ -31,6 +31,19 @@ lib/
   validate-email.ts     normalize + validate (+ disposable-domain check)
   waitlist-store.ts     pluggable store — file-based by default
 ```
+
+## Publishing a desktop release
+
+The download buttons point to versioned DMG files in `lib/downloads.ts`. For
+each desktop release:
+
+1. Build the signed, notarized, and stapled Apple Silicon and Intel DMGs.
+2. Upload both files using the exact public paths configured in
+   `lib/downloads.ts`.
+3. Confirm both URLs download successfully before deploying the website.
+
+Each DMG contains Wispr Code and an Applications shortcut. A user opens the
+DMG, drags Wispr Code to Applications, then launches it from Applications.
 
 ## Waitlist storage
 

@@ -32,7 +32,7 @@ export default function Hero() {
             className="serif rise mt-6 max-w-md text-[1.12rem] leading-relaxed text-ink-2"
             style={{ animationDelay: "0.2s" }}
           >
-            wisprcode turns natural speech into code at your cursor, in your
+            Wispr Code turns natural speech into code at your cursor, in your
             editor, your terminal, or anywhere else you can paste.
           </p>
 

@@ -10,7 +10,7 @@ export default function Nav() {
   return (
     <header className="sticky top-0 z-50 border-b border-line/80 bg-paper/80 backdrop-blur-md">
       <nav className="mx-auto flex h-[68px] max-w-6xl items-center justify-between px-5 sm:px-8">
-        <a href="#top" aria-label="wisprcode home">
+        <a href="#top" aria-label="Wispr Code home">
           <Wordmark />
         </a>
 

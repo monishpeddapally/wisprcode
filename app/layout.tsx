@@ -16,14 +16,14 @@ const mono = JetBrains_Mono({
   display: "swap",
 });
 
-const title = "wisprcode: your voice is the fastest way to write code";
+const title = "Wispr Code: your voice is the fastest way to write code";
 const description =
   "Hold Right Option, describe the code you need, and insert it at your cursor. Download the private beta for macOS.";
 
 export const metadata: Metadata = {
   title,
   description,
-  applicationName: "wisprcode",
+  applicationName: "Wispr Code",
   keywords: [
     "voice coding",
     "dictation for developers",
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
   openGraph: {
     title,
     description,
-    siteName: "wisprcode",
+    siteName: "Wispr Code",
     type: "website",
   },
   twitter: {
