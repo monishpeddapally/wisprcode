@@ -1,27 +1,9 @@
 import Nav from "@/components/Nav";
 import Hero from "@/components/Hero";
-import StackStrip from "@/components/StackStrip";
-import HowItWorks from "@/components/HowItWorks";
-import Features from "@/components/Features";
-import Metrics from "@/components/Metrics";
+import Engineering from "@/components/Engineering";
 import DownloadCta from "@/components/DownloadCta";
 import Faq from "@/components/Faq";
 import Footer from "@/components/Footer";
-
 export default function Home() {
-  return (
-    <>
-      <Nav />
-      <main>
-        <Hero />
-        <StackStrip />
-        <HowItWorks />
-        <Features />
-        <Metrics />
-        <DownloadCta />
-        <Faq />
-      </main>
-      <Footer />
-    </>
-  );
+  return <><Nav /><main><Hero /><Engineering /><DownloadCta /><Faq /></main><Footer /></>;
 }
