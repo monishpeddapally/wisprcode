@@ -33,3 +33,5 @@ The browser walkthrough uses fixed instructions and reference code. It makes no 
 The existing production project is `wisprcode` on Vercel. Keep the existing domain and design identity. Deploy only after lint, types, production build, browser checks, and a production dependency audit pass.
 
 `lib/downloads.ts` pins the public desktop release. Upload signed, notarized, stapled builds for both architectures and verify their URLs before updating it. Do not add a feature roadmap, waitlist, paid plan, or unmeasured speed claims.
+
+The historical paywall, token-metering, and token-efficiency pitch branches are outside the portfolio scope. Their pull requests are closed and their branches retained for reference.
