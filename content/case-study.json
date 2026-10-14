@@ -65,8 +65,7 @@
     "paragraphs": [
       "The desktop regression suite has 18 tests covering configuration migration, recorder races, cancellation, provider errors, truncated output, indentation preservation, and installation decisions. Provider calls are mocked. A compiled Swift self-test checks restoration of multiple pasteboard items, rich and custom formats, empty clipboards, and a newer user copy using a separate test pasteboard.",
       "The indentation fix preserves leading whitespace in raw and fenced generated output while still rejecting empty or incomplete responses. Tests exercise nested Python output and Windows-style line endings in fenced code.",
-      "Packaging, runtime dependency audits, and release checks complement those unit tests. They do not measure live speech accuracy, code quality across a corpus, or end-to-end latency. The installation guide provides a short scratch-editor acceptance run instead of presenting animation timing as a benchmark.",
-      "The published desktop download is v1.0.0-beta.2. The maintenance source includes the indentation fix and 18-test suite described here, while its beta.3 distributable is pending notarization. Those changes are not yet in the available download. A fresh live provider run was not performed during this cleanup."
+      "Packaging, runtime dependency audits, and release checks complement those unit tests. They do not measure live speech accuracy, code quality across a corpus, or end-to-end latency. The installation guide provides a short scratch-editor acceptance run instead of presenting animation timing as a benchmark."
     ]
   },
   {
