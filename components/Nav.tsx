@@ -1,16 +1,30 @@
-import Link from "next/link";
 import Wordmark from "./Wordmark";
+
+const links = [
+  { href: "#how", label: "How it works" },
+  { href: "#features", label: "Features" },
+  { href: "#faq", label: "FAQ" },
+];
 
 export default function Nav() {
   return (
-    <header className="sticky top-0 z-50 border-b border-line/80 bg-paper/90 backdrop-blur-md">
-      <nav aria-label="Main navigation" className="mx-auto flex min-h-[68px] max-w-6xl flex-wrap items-center justify-between gap-3 px-5 py-3 sm:px-8">
-        <Link href="/" aria-label="Wispr Code home"><Wordmark /></Link>
-        <div className="flex flex-wrap items-center gap-4 text-xs sm:gap-7 sm:text-sm">
-          <Link href="/#demo" className="navlink">Demo</Link>
-          <Link href="/case-study" className="navlink">Case study</Link>
-          <Link href="/install" className="btn btn-ghost">Download</Link>
+    <header className="sticky top-0 z-50 border-b border-line/80 bg-paper/80 backdrop-blur-md">
+      <nav className="mx-auto flex h-[68px] max-w-6xl items-center justify-between px-5 sm:px-8">
+        <a href="#top" aria-label="Wispr Code home">
+          <Wordmark />
+        </a>
+
+        <div className="hidden items-center gap-9 text-[0.82rem] md:flex">
+          {links.map((l) => (
+            <a key={l.href} href={l.href} className="navlink">
+              {l.label}
+            </a>
+          ))}
         </div>
+
+        <a href="#download" className="btn btn-ghost text-[0.8rem]">
+          Download beta
+        </a>
       </nav>
     </header>
   );

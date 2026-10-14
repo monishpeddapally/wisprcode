@@ -1,37 +1,71 @@
-# Wispr Code portfolio
+# Wispr Code
 
-The portfolio and download site for a macOS voice-to-code engineering project by Monish Peddapally. Feature development is frozen. The site explains the implementation, provides an interactive sample walkthrough, and links signed desktop builds.
+Product and download site for **Wispr Code**, a voice-to-code app for macOS.
 
-## Run and verify
+Built with Next.js (App Router) + TypeScript + Tailwind v4. Light, cool-neutral
+paper palette with a single vermilion accent; `Newsreader` serif for the human
+voice, `JetBrains Mono` for the machine.
 
-```sh
-npm ci
-npm run dev
-npm run lint
-npx tsc --noEmit
-npm audit --omit=dev
-npm run build
-npm start
+## Develop
+
+```bash
+npm run dev     # http://localhost:3000
+npm run build   # production build
+npm run start   # serve the production build
 ```
 
-## Routes
+## Structure
 
-- `/`: project overview and interactive sample walkthrough
-- `/case-study`: architecture, tradeoffs, validation, and known limitations
-- `/install`: signed downloads and a reproducible desktop demo
-- `/privacy`: actual data handling for the website and app
-- `/api/waitlist`: retired, POST returns HTTP 410 and stores nothing
+```
+app/
+  layout.tsx            fonts + metadata
+  page.tsx              composes the landing sections
+  globals.css           design tokens, atmosphere, animations
+  api/waitlist/route.ts legacy waitlist endpoint (not linked publicly)
+components/
+  Terminal.tsx          the animated voice -> code centerpiece
+  Hero.tsx · Nav.tsx · Features.tsx · HowItWorks.tsx · Metrics.tsx
+  DownloadCta.tsx · DownloadButtons.tsx · Faq.tsx · Footer.tsx · Reveal.tsx
+lib/
+  downloads.ts          current version and public macOS release URLs
+  validate-email.ts     normalize + validate (+ disposable-domain check)
+  waitlist-store.ts     pluggable store — file-based by default
+```
 
-The site has no runtime Supabase dependency, active signup form, hosted inference, or application analytics. Historical database records are untouched.
+## Publishing a desktop release
 
-## Demo boundary
+The download buttons point to versioned DMG files in `lib/downloads.ts`. For
+each desktop release:
 
-The browser walkthrough uses fixed instructions and reference code. It makes no microphone, provider, or code-execution requests. Timings illustrate the state transitions and are not performance measurements. Live speech recognition and generation run in the downloadable desktop app with the user's own Groq and Anthropic keys.
+1. Build the signed, notarized, and stapled Apple Silicon and Intel DMGs.
+2. Upload both files using the exact public paths configured in
+   `lib/downloads.ts`.
+3. Confirm both URLs download successfully before deploying the website.
 
-## Publishing
+Each DMG contains Wispr Code and an Applications shortcut. A user opens the
+DMG, drags Wispr Code to Applications, then launches it from Applications.
 
-The existing production project is `wisprcode` on Vercel. Keep the existing domain and design identity. Deploy only after lint, types, production build, browser checks, and a production dependency audit pass.
+## Waitlist storage
 
-`lib/downloads.ts` pins the public desktop release. Upload signed, notarized, stapled builds for both architectures and verify their URLs before updating it. Do not add a feature roadmap, waitlist, paid plan, or unmeasured speed claims.
+Signups go to **Supabase** in production, and fall back to a local
+`.data/waitlist.json` for development (when no Supabase env vars are set — the
+serverless filesystem is ephemeral, so the file store is dev-only).
 
-The historical paywall, token-metering, and token-efficiency pitch branches are outside the portfolio scope. Their pull requests are closed and their branches retained for reference.
+### One-time Supabase setup
+
+1. Create a project at [supabase.com](https://supabase.com).
+2. Run [`supabase/schema.sql`](supabase/schema.sql) in **Dashboard → SQL Editor**
+   (creates the `waitlist` table with RLS + an insert-only policy).
+3. Copy `.env.example` → `.env.local` and fill in:
+   - `SUPABASE_URL` — your project URL
+   - `SUPABASE_KEY` — the **publishable** key (`sb_publishable_…`)
+4. For deploys, set the same two vars in your host (e.g. `vercel env add`).
+
+Security model: the app uses the publishable key with an **insert-only** RLS
+policy, so it can add signups but never read them. View/export the list from the
+Supabase dashboard. The **secret** key is never used by the app.
+
+## Anti-spam
+
+The waitlist form ships with a hidden honeypot field, server-side email
+validation/normalization, and a best-effort per-instance rate limit.

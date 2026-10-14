@@ -16,9 +16,9 @@ const mono = JetBrains_Mono({
   display: "swap",
 });
 
-const title = "Wispr Code: a macOS voice-to-code engineering project";
+const title = "Wispr Code: your voice is the fastest way to write code";
 const description =
-  "An engineering portfolio project by Monish Peddapally. Explore the demo, technical case study, and signed macOS desktop build.";
+  "Hold Right Option, describe the code you need, and insert it at your cursor. Download the private beta for macOS.";
 
 export const metadata: Metadata = {
   title,
@@ -28,6 +28,7 @@ export const metadata: Metadata = {
     "voice coding",
     "dictation for developers",
     "speech to code",
+    "AI coding",
     "wisprcode",
   ],
   openGraph: {
