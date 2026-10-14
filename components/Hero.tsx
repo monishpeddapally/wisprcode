@@ -1,23 +1,67 @@
-import Link from "next/link";
-import Demo from "./Demo";
+import Terminal from "./Terminal";
+import DownloadButtons from "./DownloadButtons";
 
 export default function Hero() {
   return (
     <section id="top" className="relative overflow-hidden">
+      {/* engineering grid atmosphere, fading out downward */}
       <div className="grid-bg pointer-events-none absolute inset-0 -z-10" />
-      <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 pb-20 pt-14 sm:px-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-14 lg:pb-24 lg:pt-20">
-        <div className="min-w-0">
-          <p className="eyebrow">An engineering project by Monish Peddapally</p>
-          <h1 className="display mt-7 text-[clamp(2.8rem,6vw,4.8rem)]">From a spoken idea to <span className="italic text-red-ink">code at the cursor.</span></h1>
-          <p className="serif mt-7 max-w-md text-xl leading-relaxed text-ink-2">A macOS experiment in desktop reliability: microphone permissions, cancellable requests, secure credentials, and clipboard-safe insertion.</p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link className="btn btn-red" href="/case-study">Read the case study ↗</Link>
-            <Link className="btn btn-ghost" href="/install">Try the desktop app</Link>
+
+      <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 pb-20 pt-16 sm:px-8 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:gap-14 lg:pb-28 lg:pt-24">
+        {/* left — message + downloads */}
+        <div className="min-w-0 max-w-xl">
+          <span
+            className="eyebrow rise"
+            style={{ animationDelay: "0.05s" }}
+          >
+            Voice-native coding
+          </span>
+
+          <h1
+            className="display rise mt-6 text-[clamp(2.3rem,6.4vw,4.5rem)]"
+            style={{ animationDelay: "0.12s" }}
+          >
+            Your voice is the{" "}
+            <span className="italic" style={{ color: "var(--red-ink)" }}>
+              fastest
+            </span>{" "}
+            way to write code.
+          </h1>
+
+          <p
+            className="serif rise mt-6 max-w-md text-[1.12rem] leading-relaxed text-ink-2"
+            style={{ animationDelay: "0.2s" }}
+          >
+            Wispr Code turns natural speech into code at your cursor, in your
+            editor, your terminal, or anywhere else you can paste.
+          </p>
+
+          <div
+            className="rise mt-9 max-w-md"
+            style={{ animationDelay: "0.28s" }}
+            id="download-top"
+          >
+            <DownloadButtons />
           </div>
-          <p className="mono mt-7 max-w-md text-xs leading-6 text-muted">Electron · TypeScript · Swift · Groq · Anthropic</p>
-          <p className="mono mt-3 max-w-md text-xs leading-6 text-muted">Feature work is complete. The project is preserved for demos, technical review, and maintenance.</p>
+
+          <div
+            className="rise mt-6 flex flex-wrap items-center gap-x-5 gap-y-2"
+            style={{ animationDelay: "0.36s" }}
+          >
+            <span className="flex items-center gap-2">
+              <span className="live-dot" aria-hidden />
+              <span className="label">Private beta · ready to download</span>
+            </span>
+          </div>
         </div>
-        <Demo />
+
+        {/* right — the live terminal */}
+        <div
+          className="rise min-w-0 lg:pl-2"
+          style={{ animationDelay: "0.22s" }}
+        >
+          <Terminal />
+        </div>
       </div>
     </section>
   );
